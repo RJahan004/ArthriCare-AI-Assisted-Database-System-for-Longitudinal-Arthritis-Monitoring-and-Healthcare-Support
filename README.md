@@ -228,7 +228,7 @@ This project was developed as a two-member group project.
 
 | Group Member | GitHub Username | Contributions |
 |---|---|---|
-| Member 1: Nazifa Tabassum Jesy | [@nazifa-1099] | [Contributed to database design and implementation, including ERD development, relational schema design, SQL table creation, primary and foreign key relationships, and database integration. Also worked on patient registration, authentication, profile management, and patient health record management.] |
+| Member 1: Nazifa Tabassum Jesy | [@nazifa-1099] | [Contributed to database design and implementation, including ERD development, relational schema design, SQL table creation and database integration. Also worked on patient registration, authentication, profile management, and patient health record management.] |
 | Member 2: Rubama Jahan | [@RJahan004] | [Contributed to frontend and backend development, including dashboard functionality, symptom and affected-joint monitoring, medical and medication history management, AI-assisted support integration using the Groq API, and healthcare discovery through Google Maps search links. Also contributed to system testing and documentation.] |
 
 Both members contributed to the development and completion of the ArthriCare project. Individual contributions can also be reviewed through the GitHub repository's commit history.
