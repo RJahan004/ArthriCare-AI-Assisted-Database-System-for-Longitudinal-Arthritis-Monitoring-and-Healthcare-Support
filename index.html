@@ -1,0 +1,695 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>ArthriCare | Your Arthritis Journey, Monitored and Supported</title>
+
+  <meta name="description" content="ArthriCare is a patient-focused educational prototype for longitudinal osteoarthritis and rheumatoid arthritis monitoring and informational support.">
+
+  <meta name="theme-color" content="#A94F2B">
+  <link rel="icon" type="image/jpeg" href="assets/arthricare-logo.jpeg">
+
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+  <noscript>
+    <p class="noscript-message">
+      ArthriCare requires JavaScript to operate. Please enable JavaScript in your browser.
+    </p>
+  </noscript>
+
+  <!-- REUSABLE ARTHRICARE LOGO -->
+  <svg xmlns="http://www.w3.org/2000/svg"
+       style="position:absolute;width:0;height:0;overflow:hidden"
+       aria-hidden="true"
+       focusable="false">
+
+    <symbol id="arthricare-logo" viewBox="0 0 256 256">
+      <image href="assets/arthricare-logo.jpeg"
+             x="0" y="0" width="256" height="256"
+             preserveAspectRatio="xMidYMid meet"/>
+    </symbol>
+
+  </svg>
+
+
+  <!-- PAGE 1: WELCOME -->
+  <section id="welcome-page" class="welcome-page">
+
+    <div class="sparkles" aria-hidden="true">
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+      <span>✦</span>
+      <span>✧</span>
+    </div>
+
+    <div class="welcome-content">
+
+      <div class="welcome-logo">
+        <svg viewBox="0 0 256 256"
+             role="img"
+             aria-label="ArthriCare healthcare support logo">
+          <use href="#arthricare-logo"></use>
+        </svg>
+      </div>
+
+      <h1>Welcome To</h1>
+
+      <div class="welcome-brand">
+        <strong>ArthriCare</strong>
+        <p>Your Arthritis Journey, Monitored and Supported</p>
+      </div>
+
+      <div class="welcome-actions">
+
+        <button type="button"
+                class="welcome-link"
+                data-screen="register">
+          Register
+        </button>
+
+        <span class="welcome-divider" aria-hidden="true">|</span>
+
+        <button type="button"
+                class="welcome-link"
+                data-screen="login">
+          Login
+        </button>
+
+      </div>
+
+      <p class="welcome-caption">
+        Your health journey, organised in one place.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 2: PATIENT REGISTRATION -->
+  <section id="register-page"
+           class="auth-page register-page"
+           aria-labelledby="registration-heading"
+           hidden>
+
+    <div class="auth-illustration">
+
+      <!-- Replaced oversized illustration with the new logo -->
+      <div class="doctor-illustration" aria-hidden="true">
+        <svg viewBox="0 0 256 256">
+          <use href="#arthricare-logo"></use>
+        </svg>
+      </div>
+
+      <div class="illustration-copy">
+        <h2>Care begins with understanding.</h2>
+        <p>
+          Keep your arthritis health information organised
+          and follow your journey over time.
+        </p>
+      </div>
+
+      <div class="illustration-footer">
+        ArthriCare · Patient-centred healthcare support
+      </div>
+
+    </div>
+
+
+    <div class="auth-form-area">
+
+      <div class="auth-mobile-brand">
+
+        <svg viewBox="0 0 256 256"
+             aria-hidden="true">
+          <use href="#arthricare-logo"></use>
+        </svg>
+
+        <strong>ArthriCare</strong>
+
+      </div>
+
+      <div class="auth-form-container">
+
+        <button type="button"
+                class="back-link"
+                data-screen="welcome">
+          ← Back to Welcome
+        </button>
+
+        <div class="auth-heading">
+          <span class="eyebrow">GET STARTED</span>
+          <h1 id="registration-heading">Patient Registration</h1>
+          <p>Create your patient account to begin your health journey.</p>
+        </div>
+
+        <form id="registration-form" novalidate>
+
+          <div class="form-grid">
+
+            <div class="field full">
+              <label for="reg-name">Full name</label>
+              <input id="reg-name"
+                     name="full_name"
+                     type="text"
+                     placeholder="Enter your full name"
+                     autocomplete="name"
+                     required>
+            </div>
+
+            <div class="field full">
+              <label for="reg-nid">National Identification Number (NID)</label>
+              <input id="reg-nid"
+                     name="patient_id"
+                     type="text"
+                     placeholder="Enter your NID"
+                     autocomplete="off"
+                     required>
+              <small class="field-help">
+                Your NID will be your unique Patient ID.
+              </small>
+            </div>
+
+            <div class="field">
+              <label for="reg-dob">Date of birth</label>
+              <input id="reg-dob"
+                     name="date_of_birth"
+                     type="date"
+                     max="9999-12-31"
+                     required>
+            </div>
+
+            <div class="field">
+              <label for="reg-gender">Gender</label>
+              <select id="reg-gender"
+                      name="gender"
+                      required>
+                <option value="">Select gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+            </div>
+
+<div class="field full">
+    <label for="reg-email">Email address</label>
+    <input id="reg-email"
+           name="email"
+           type="email"
+           placeholder="Enter your email address"
+           autocomplete="email"
+           required>
+</div>
+
+<div class="field full">
+    <label for="reg-phone">Phone number</label>
+    <div class="phone-input-wrapper">
+        <input id="reg-phone"
+               name="phone"
+               type="tel"
+               placeholder="+8801XXXXXXXXX"
+               inputmode="numeric"
+               autocomplete="tel-national"
+               maxlength="13"
+               required>
+    </div>
+</div>
+
+<div class="field">
+  <label for="reg-password">Password</label>
+
+  <div class="password-input-wrapper">
+    <input id="reg-password"
+           name="password"
+           type="password"
+           placeholder="Create a password"
+           autocomplete="new-password"
+           minlength="8"
+           required>
+  </div>
+</div>
+
+<div class="field">
+  <label for="reg-confirm-password">Confirm password</label>
+
+  <div class="password-input-wrapper">
+    <input id="reg-confirm-password"
+           name="confirm_password"
+           type="password"
+           placeholder="Confirm password"
+           autocomplete="new-password"
+           minlength="8"
+           required>
+
+  </div>
+</div>
+
+          <div class="disease-selection-block">
+            <h3>Diagnosed arthritis type <span class="optional-label">OPTIONAL</span></h3>
+            <p class="small-note">Select only a condition diagnosed by a healthcare professional. ArthriCare does not determine or diagnose arthritis type.</p>
+            <div class="disease-choice">
+              <label><input type="checkbox" id="reg-oa-selected"> Osteoarthritis (OA)</label>
+              <div id="reg-oa-details" class="disease-details" hidden>
+                <div class="field"><label for="reg-oa-date">Diagnosis date</label><input id="reg-oa-date" type="date" max="9999-12-31"></div>
+                <div class="field"><label for="reg-oa-source">Diagnosis source</label><input id="reg-oa-source" type="text" maxlength="150" placeholder="e.g. specialist consultation"></div>
+              </div>
+            </div>
+            <div class="disease-choice">
+              <label><input type="checkbox" id="reg-ra-selected"> Rheumatoid Arthritis (RA)</label>
+              <div id="reg-ra-details" class="disease-details" hidden>
+                <div class="field"><label for="reg-ra-date">Diagnosis date</label><input id="reg-ra-date" type="date" max="9999-12-31"></div>
+                <div class="field"><label for="reg-ra-source">Diagnosis source</label><input id="reg-ra-source" type="text" maxlength="150" placeholder="e.g. specialist consultation"></div>
+              </div>
+            </div>
+          </div>
+
+          <p id="registration-error"
+             class="form-error"
+             role="alert"
+             aria-live="polite"></p>
+
+          <button type="submit" class="btn auth-submit">
+            Create Patient Account
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          Already registered?
+          <button type="button" data-screen="login">
+            Login here
+          </button>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PAGE 3: PATIENT LOGIN -->
+  <section id="login-page"
+           class="auth-page login-page"
+           aria-labelledby="login-heading"
+           hidden>
+
+    <div class="auth-illustration">
+
+      <!-- Replaced oversized illustration with the new logo -->
+      <div class="doctor-illustration" aria-hidden="true">
+        <svg viewBox="0 0 256 256">
+          <use href="#arthricare-logo"></use>
+        </svg>
+      </div>
+
+      <div class="illustration-copy">
+        <h2>Welcome back.</h2>
+        <p>
+          Continue reviewing your health information
+          and monitoring your arthritis journey.
+        </p>
+      </div>
+
+      <div class="illustration-footer">
+        ArthriCare · Patient-centred healthcare support
+      </div>
+
+    </div>
+
+
+    <div class="auth-form-area">
+
+      <div class="auth-mobile-brand">
+
+        <svg viewBox="0 0 256 256"
+             aria-hidden="true">
+          <use href="#arthricare-logo"></use>
+        </svg>
+
+        <strong>ArthriCare</strong>
+
+      </div>
+
+      <div class="auth-form-container">
+
+        <button type="button"
+                class="back-link"
+                data-screen="welcome">
+          ← Back to Welcome
+        </button>
+
+        <div class="auth-heading">
+          <span class="eyebrow">PATIENT ACCESS</span>
+          <h1 id="login-heading">Login to ArthriCare</h1>
+          <p>Enter your account details to continue.</p>
+        </div>
+
+        <form id="login-form" novalidate>
+
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input id="login-email"
+                   name="email"
+                   type="email"
+                   placeholder="Enter your registered email"
+                   autocomplete="email"
+                   required>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password"
+                   name="password"
+                   type="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+          </div>
+
+          <p id="login-error"
+             class="form-error"
+             role="alert"
+             aria-live="polite"></p>
+
+          <button type="submit" class="btn auth-submit">
+            Login
+          </button>
+
+        </form>
+
+        <p class="auth-switch">
+          New to ArthriCare?
+          <button type="button" data-screen="register">
+            Register here
+          </button>
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PATIENT APPLICATION -->
+  <div class="app-shell" id="app-shell" hidden>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+
+      <div class="brand">
+
+        <div class="brand-icon">
+          <svg viewBox="0 0 256 256" aria-hidden="true">
+            <use href="#arthricare-logo"></use>
+          </svg>
+        </div>
+
+        <div>
+          <strong>Arthri<span>Care</span></strong>
+          <small>Your Arthritis Journey, Monitored and Supported</small>
+        </div>
+
+      </div>
+
+      <!-- Patient workspace -->
+      <div class="workspace">
+
+        <div class="workspace-avatar" id="side-avatar">PT</div>
+
+        <div class="workspace-copy">
+          <strong id="side-name">Patient</strong>
+          <span>Patient workspace</span>
+        </div>
+
+        <span class="chevron" aria-hidden="true">⌄</span>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="sidebar-scroll">
+
+        <div class="nav-heading">MAIN MENU</div>
+
+        <nav id="main-nav" aria-label="Main menu">
+
+          <button type="button" data-page="dashboard" class="nav-item active">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" data-page="symptoms" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">◉</span>
+            <span>Symptoms</span>
+          </button>
+
+          <button type="button" data-page="joints" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">◇</span>
+            <span>Affected joints</span>
+          </button>
+
+          <button type="button" data-page="medications" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">✚</span>
+            <span>Medications</span>
+          </button>
+
+          <button type="button" data-page="records" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Medical records</span>
+          </button>
+
+          <button type="button" data-page="visits" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">▣</span>
+            <span>Clinical visits</span>
+          </button>
+
+          <button type="button" data-page="monitoring" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">⌁</span>
+            <span>Health monitoring</span>
+          </button>
+
+        </nav>
+
+        <div class="nav-heading space-heading">CARE & SUPPORT</div>
+
+        <nav aria-label="Care and support">
+
+          <button type="button" data-page="support" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">✦</span>
+            <span>AI informational support</span>
+          </button>
+
+          <button type="button" data-page="care" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">⌖</span>
+            <span>Find healthcare</span>
+          </button>
+
+        </nav>
+
+        <div class="nav-heading space-heading">SETTINGS</div>
+
+        <nav aria-label="Settings">
+
+          <button type="button" data-page="profile" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">♙</span>
+            <span>My profile</span>
+          </button>
+
+          <button type="button" data-page="database" class="nav-item">
+            <span class="nav-icon" aria-hidden="true">▥</span>
+            <span>Database structure</span>
+          </button>
+
+        </nav>
+
+      </div>
+
+      <!-- Sidebar footer -->
+      <div class="sidebar-bottom">
+
+        <div class="protect-icon" aria-hidden="true">♧</div>
+
+        <div>
+          <strong>ArthriCare support</strong>
+          <span>Informational support only. Not a medical device.</span>
+        </div>
+
+      </div>
+
+      <button type="button"
+              id="sign-out"
+              class="sign-out-button">
+        ↪ Sign Out
+      </button>
+
+    </aside>
+
+
+    <!-- Main application area -->
+    <div class="main-area">
+
+      <header class="topbar">
+
+        <div class="top-left">
+
+          <button type="button"
+                  id="menu-toggle"
+                  aria-label="Toggle menu"
+                  aria-expanded="false"
+                  class="icon-button menu-button">
+            ☰
+          </button>
+
+          <div class="top-logo">
+            <svg viewBox="0 0 256 256" aria-hidden="true">
+              <use href="#arthricare-logo"></use>
+            </svg>
+          </div>
+
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <strong id="breadcrumb">Dashboard</strong>
+          </div>
+
+        </div>
+
+        <div class="top-actions">
+
+          <span class="demo-pill">
+            <span class="pulse" aria-hidden="true"></span>
+            DEMO MODE
+          </span>
+
+          <span class="date-label" id="today-date"></span>
+
+          <button type="button"
+                  id="go-profile"
+                  class="avatar-button"
+                  title="Edit profile"
+                  aria-label="Edit patient profile">
+            PT
+          </button>
+
+        </div>
+
+      </header>
+
+
+      <!-- Dynamic page content -->
+      <main id="view"
+            class="page-content"
+            tabindex="-1">
+      </main>
+
+
+      <!-- Floating AI assistant -->
+      <button type="button"
+              id="ai-floating-button"
+              class="ai-floating-button"
+              aria-label="Open AI informational support"
+              title="AI informational support">
+        ✦
+        <span>AI Assistant</span>
+      </button>
+
+
+      <footer class="main-footer">
+        <span>ArthriCare • University DBMS demonstration</span>
+        <span>Informational only · Not diagnosis or treatment</span>
+      </footer>
+
+    </div>
+
+  </div>
+
+
+  <!-- SIGN-OUT CONFIRMATION -->
+  <div id="signout-modal"
+       class="modal-overlay"
+       hidden>
+
+    <div class="modal-card"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="signout-title">
+
+      <h2 id="signout-title">Sign out?</h2>
+
+      <p>
+        Are you sure you want to leave your ArthriCare workspace?
+      </p>
+
+      <div class="modal-actions">
+
+        <button type="button"
+                id="cancel-signout"
+                class="btn btn-outline">
+          Cancel
+        </button>
+
+        <button type="button"
+                id="confirm-signout"
+                class="btn btn-danger">
+          Sign Out
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- DASHBOARD SQL DETAILS -->
+  <div id="sql-modal" class="modal-overlay" hidden>
+    <div class="modal-card sql-modal-card" role="dialog" aria-modal="true" aria-labelledby="sql-modal-title">
+      <div class="modal-heading-row"><h2 id="sql-modal-title">KPI SQL</h2><button type="button" class="icon-button" id="close-sql-modal" aria-label="Close">×</button></div>
+      <p id="sql-modal-description" class="muted"></p>
+      <pre class="sql-code"><code id="sql-modal-code"></code></pre>
+      <p class="small-note">The query is scoped to the currently logged-in patient ID. You can copy it into phpMyAdmin for inspection.</p>
+      <div class="modal-actions"><button type="button" class="btn btn-outline" id="close-sql-modal-bottom">Close</button><button type="button" class="btn" id="copy-sql">Copy SQL</button></div>
+    </div>
+  </div>
+
+  <!-- ACCOUNT DELETION CONFIRMATION -->
+  <div id="delete-account-modal" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-account-title">
+      <h2 id="delete-account-title">Permanently delete account?</h2>
+      <p>This permanently deletes your patient account and its patient-owned records. Shared reference information is preserved. This action cannot be undone.</p>
+      <form id="delete-account-form">
+        <div class="field"><label for="delete-account-password">Confirm your password</label><input id="delete-account-password" name="password" type="password" autocomplete="current-password" required></div>
+        <p id="delete-account-error" class="form-error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancel-delete-account">Cancel</button><button type="submit" class="btn btn-danger">Delete my account</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION MESSAGE -->
+  <div class="toast"
+       id="toast"
+       role="status"
+       aria-live="polite">
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="assets/app.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,24 @@
+<?php
+require_once __DIR__ . '/api/bootstrap.php';
+require_method('POST');
+$patientId = require_patient();
+$d = request_json();
+$name = trim((string)($d['full_name'] ?? ''));
+$dob = trim((string)($d['date_of_birth'] ?? ''));
+$email = strtolower(trim((string)($d['email'] ?? '')));
+$phone = trim((string)($d['phone'] ?? ''));
+$gender = trim((string)($d['gender'] ?? 'Prefer not to say'));
+if ($name === '' || $dob === '' || $email === '') json_out(['success'=>false,'message'=>'Name, date of birth, and email are required.'], 422);
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) json_out(['success'=>false,'message'=>'Enter a valid email address.'], 422);
+$date = DateTime::createFromFormat('!Y-m-d', $dob);
+if (!$date || $date->format('Y-m-d') !== $dob) json_out(['success'=>false,'message'=>'Enter a valid date of birth.'], 422);
+if (!in_array($gender, ['Prefer not to say','Female','Male','Other'], true)) $gender = 'Prefer not to say';
+$check = $conn->prepare('SELECT patient_id FROM PATIENT WHERE email = ? AND patient_id <> ? LIMIT 1');
+$check->bind_param('si', $email, $patientId); $check->execute();
+if ($check->get_result()->num_rows) json_out(['success'=>false,'message'=>'That email address is already used by another account.'], 409);
+$stmt = $conn->prepare('UPDATE PATIENT SET full_name = ?, date_of_birth = ?, email = ?, phone = ?, gender = ? WHERE patient_id = ?');
+$stmt->bind_param('sssssi', $name, $dob, $email, $phone, $gender, $patientId); $stmt->execute();
+$_SESSION['patient_email'] = $email;
+$get = $conn->prepare('SELECT patient_id, nid, full_name, date_of_birth, email, phone, gender, created_at FROM PATIENT WHERE patient_id = ?');
+$get->bind_param('i', $patientId); $get->execute();
+json_out(['success'=>true,'message'=>'Profile updated successfully.','patient'=>$get->get_result()->fetch_assoc()]);
