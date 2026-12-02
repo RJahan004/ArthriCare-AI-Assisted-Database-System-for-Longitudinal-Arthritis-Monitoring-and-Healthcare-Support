@@ -1,1 +1,0 @@
-# ArthriCare-AI-Assisted-Database-System-for-Longitudinal-Arthritis-Monitoring-and-Healthcare-Support
